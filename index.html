@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance - Controle de Finanças Pessoais</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Container de Fundo para Tema -->
+    <div id="background-theme-container"></div>
+
+    <!-- Toast de Notificação -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Header -->
+    <header id="header" class="header" style="display: none;">
+        <div class="header-container">
+            <div class="header-left">
+                <h1 class="logo"><i class="fas fa-wallet"></i> Finance</h1>
+            </div>
+            <nav class="header-nav">
+                <a href="#dashboard" class="nav-link"><i class="fas fa-chart-line"></i> Dashboard</a>
+                <a href="#transacoes" class="nav-link"><i class="fas fa-exchange-alt"></i> Transações</a>
+                <a href="#categorias" class="nav-link"><i class="fas fa-tags"></i> Categorias</a>
+                <a href="#relatorios" class="nav-link"><i class="fas fa-chart-bar"></i> Relatórios</a>
+                <a href="#perfil" class="nav-link"><i class="fas fa-user"></i> Perfil</a>
+            </nav>
+            <div class="header-right">
+                <button id="toggle-tema" class="btn-icon" title="Alternar Tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="user-info">
+                    <img id="user-avatar" src="https://i.pravatar.cc/150?img=12" alt="Usuário">
+                    <span id="user-name">Usuário</span>
+                </div>
+                <button id="btn-logout" class="btn-icon" title="Sair">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Container Principal -->
+    <main id="main-content" class="main-content">
+        <!-- Página de Login -->
+        <section id="page-login" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <i class="fas fa-wallet auth-icon"></i>
+                        <h2>Finance</h2>
+                        <p>Controle suas finanças de forma inteligente</p>
+                    </div>
+                    <form id="form-login">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-senha">Senha</label>
+                            <input type="password" id="login-senha" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Entrar</button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Não tem uma conta? <a href="#cadastro">Cadastre-se</a></p>
+                        <p class="demo-info"><small>Demo: teste@exemplo.com / Teste@123</small></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página de Cadastro -->
+        <section id="page-cadastro" class="page" style="display: none;">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <i class="fas fa-user-plus auth-icon"></i>
+                        <h2>Criar Conta</h2>
+                        <p>Cadastre-se gratuitamente</p>
+                    </div>
+                    <form id="form-cadastro">
+                        <div class="form-group">
+                            <label for="cadastro-nome">Nome Completo</label>
+                            <input type="text" id="cadastro-nome" class="form-control" required minlength="3">
+                        </div>
+                        <div class="form-group">
+                            <label for="cadastro-email">Email</label>
+                            <input type="email" id="cadastro-email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cadastro-senha">Senha</label>
+                            <input type="password" id="cadastro-senha" class="form-control" required minlength="6">
+                            <small>Mínimo 6 caracteres, incluindo maiúscula, minúscula e número</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="cadastro-confirmar-senha">Confirmar Senha</label>
+                            <input type="password" id="cadastro-confirmar-senha" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Cadastrar</button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Já tem uma conta? <a href="#login">Faça login</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página Dashboard -->
+        <section id="page-dashboard" class="page" style="display: none;">
+            <div class="container">
+                <h2 class="page-title">Dashboard</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #2F81F7;">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Saldo Atual</span>
+                            <span class="stat-value" id="stat-saldo">R$ 0,00</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #22C55E;">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Receitas do Mês</span>
+                            <span class="stat-value" id="stat-receitas">R$ 0,00</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #EF4444;">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Despesas do Mês</span>
+                            <span class="stat-value" id="stat-despesas">R$ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="card">
+                        <h3>Despesas por Categoria</h3>
+                        <div class="chart-container">
+                            <canvas id="chart-despesas-categoria"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Receitas vs Despesas (6 meses)</h3>
+                        <div class="chart-container">
+                            <canvas id="chart-receitas-despesas"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header-flex">
+                        <h3>Últimas Transações</h3>
+                        <a href="#transacoes" class="btn btn-sm btn-primary">Ver Todas</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table" id="ultimas-transacoes">
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Descrição</th>
+                                    <th>Categoria</th>
+                                    <th>Tipo</th>
+                                    <th>Valor</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página Transações -->
+        <section id="page-transacoes" class="page" style="display: none;">
+            <div class="container">
+                <div class="page-header">
+                    <h2 class="page-title">Transações</h2>
+                    <button class="btn btn-primary" id="btn-nova-transacao">
+                        <i class="fas fa-plus"></i> Nova Transação
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="filters">
+                        <div class="form-group">
+                            <label for="filtro-tipo">Tipo</label>
+                            <select id="filtro-tipo" class="form-control">
+                                <option value="">Todos</option>
+                                <option value="receita">Receita</option>
+                                <option value="despesa">Despesa</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="filtro-categoria">Categoria</label>
+                            <select id="filtro-categoria" class="form-control">
+                                <option value="">Todas</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="filtro-data-inicio">Data Início</label>
+                            <input type="date" id="filtro-data-inicio" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="filtro-data-fim">Data Fim</label>
+                            <input type="date" id="filtro-data-fim" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button class="btn btn-secondary" id="btn-limpar-filtros">Limpar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="table-responsive">
+                        <table class="table" id="tabela-transacoes">
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Descrição</th>
+                                    <th>Categoria</th>
+                                    <th>Tipo</th>
+                                    <th>Método</th>
+                                    <th>Valor</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página Categorias -->
+        <section id="page-categorias" class="page" style="display: none;">
+            <div class="container">
+                <div class="page-header">
+                    <h2 class="page-title">Categorias</h2>
+                    <button class="btn btn-primary" id="btn-nova-categoria">
+                        <i class="fas fa-plus"></i> Nova Categoria
+                    </button>
+                </div>
+
+                <div class="categorias-grid" id="categorias-grid"></div>
+            </div>
+        </section>
+
+        <!-- Página Relatórios -->
+        <section id="page-relatorios" class="page" style="display: none;">
+            <div class="container">
+                <h2 class="page-title">Relatórios</h2>
+
+                <div class="card">
+                    <div class="filters">
+                        <div class="form-group">
+                            <label for="relatorio-mes">Mês</label>
+                            <select id="relatorio-mes" class="form-control"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="relatorio-ano">Ano</label>
+                            <select id="relatorio-ano" class="form-control"></select>
+                        </div>
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button class="btn btn-primary" id="btn-gerar-relatorio">Gerar Relatório</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <span class="stat-label">Total de Receitas</span>
+                            <span class="stat-value" id="rel-total-receitas">R$ 0,00</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <span class="stat-label">Total de Despesas</span>
+                            <span class="stat-value" id="rel-total-despesas">R$ 0,00</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <span class="stat-label">Saldo do Período</span>
+                            <span class="stat-value" id="rel-saldo-periodo">R$ 0,00</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <span class="stat-label">Maior Despesa</span>
+                            <span class="stat-value" id="rel-maior-despesa">R$ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="card">
+                        <h3>Distribuição de Despesas</h3>
+                        <div class="chart-container">
+                            <canvas id="chart-relatorio-pizza"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Evolução (6 meses)</h3>
+                        <div class="chart-container">
+                            <canvas id="chart-relatorio-linha"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header-flex">
+                        <h3>Detalhamento</h3>
+                        <button class="btn btn-secondary" id="btn-exportar-csv">
+                            <i class="fas fa-download"></i> Exportar CSV
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table" id="tabela-relatorio">
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Descrição</th>
+                                    <th>Categoria</th>
+                                    <th>Tipo</th>
+                                    <th>Valor</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página Perfil -->
+        <section id="page-perfil" class="page" style="display: none;">
+            <div class="container">
+                <h2 class="page-title">Perfil</h2>
+
+                <div class="perfil-grid">
+                    <div class="card">
+                        <h3>Informações Pessoais</h3>
+                        <div class="perfil-foto-container">
+                            <img id="perfil-foto" src="https://i.pravatar.cc/150?img=12" alt="Foto de Perfil">
+                            <input type="file" id="perfil-foto-input" accept="image/*" style="display: none;">
+                            <button class="btn btn-sm btn-secondary" id="btn-alterar-foto">
+                                <i class="fas fa-camera"></i> Alterar Foto
+                            </button>
+                        </div>
+                        <form id="form-perfil">
+                            <div class="form-group">
+                                <label for="perfil-nome">Nome</label>
+                                <input type="text" id="perfil-nome" class="form-control" required minlength="3">
+                            </div>
+                            <div class="form-group">
+                                <label for="perfil-email">Email</label>
+                                <input type="email" id="perfil-email" class="form-control" disabled>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h3>Alterar Senha</h3>
+                        <form id="form-alterar-senha">
+                            <div class="form-group">
+                                <label for="senha-atual">Senha Atual</label>
+                                <input type="password" id="senha-atual" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="senha-nova">Nova Senha</label>
+                                <input type="password" id="senha-nova" class="form-control" required minlength="6">
+                            </div>
+                            <div class="form-group">
+                                <label for="senha-confirmar">Confirmar Nova Senha</label>
+                                <input type="password" id="senha-confirmar" class="form-control" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Alterar Senha</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Preferências</h3>
+                    <div class="preferencias-container">
+                        <div class="preferencia-item">
+                            <div>
+                                <strong>Tema da Interface</strong>
+                                <p>Escolha entre tema claro ou escuro</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="switch-tema-preferencia">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Temas de Fundo</h3>
+                    <p>Escolha um dos temas predefinidos para personalizar o fundo da aplicação</p>
+                    <div class="temas-grid" id="temas-grid"></div>
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label for="tema-opacidade">Opacidade do Tema: <span id="opacidade-valor">80</span>%</label>
+                        <input type="range" id="tema-opacidade" class="slider-range" min="0" max="100" value="80">
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Imagem Personalizada</h3>
+                    <p>Ou faça upload de sua própria imagem de fundo</p>
+                    <input type="file" id="tema-upload" accept="image/*" style="display: none;">
+                    <button class="btn btn-secondary" id="btn-tema-upload">
+                        <i class="fas fa-upload"></i> Fazer Upload de Imagem
+                    </button>
+                    <button class="btn btn-secondary" id="btn-remover-tema" style="margin-left: 10px; display: none;">
+                        <i class="fas fa-times"></i> Remover Imagem Personalizada
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal para Nova/Editar Transação -->
+    <div id="modal-transacao" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-transacao-titulo">Nova Transação</h3>
+                <button class="modal-close" onclick="fecharModal('modal-transacao')">&times;</button>
+            </div>
+            <form id="form-transacao">
+                <input type="hidden" id="transacao-id">
+                <div class="form-group">
+                    <label for="transacao-tipo">Tipo</label>
+                    <select id="transacao-tipo" class="form-control" required>
+                        <option value="receita">Receita</option>
+                        <option value="despesa">Despesa</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="transacao-valor">Valor (R$)</label>
+                    <input type="number" id="transacao-valor" class="form-control" step="0.01" min="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="transacao-descricao">Descrição</label>
+                    <input type="text" id="transacao-descricao" class="form-control" required minlength="3">
+                </div>
+                <div class="form-group">
+                    <label for="transacao-categoria">Categoria</label>
+                    <select id="transacao-categoria" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="transacao-data">Data</label>
+                    <input type="date" id="transacao-data" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="transacao-metodo">Método de Pagamento</label>
+                    <select id="transacao-metodo" class="form-control" required>
+                        <option value="dinheiro">Dinheiro</option>
+                        <option value="debito">Débito</option>
+                        <option value="credito">Crédito</option>
+                        <option value="pix">PIX</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-transacao')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Nova/Editar Categoria -->
+    <div id="modal-categoria" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-categoria-titulo">Nova Categoria</h3>
+                <button class="modal-close" onclick="fecharModal('modal-categoria')">&times;</button>
+            </div>
+            <form id="form-categoria">
+                <input type="hidden" id="categoria-id">
+                <div class="form-group">
+                    <label for="categoria-nome">Nome</label>
+                    <input type="text" id="categoria-nome" class="form-control" required minlength="3">
+                </div>
+                <div class="form-group">
+                    <label for="categoria-cor">Cor</label>
+                    <input type="color" id="categoria-cor" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="categoria-icone">Ícone</label>
+                    <select id="categoria-icone" class="form-control" required>
+                        <option value="utensils">Utensílios (Alimentação)</option>
+                        <option value="car">Carro (Transporte)</option>
+                        <option value="gamepad">Jogo (Lazer)</option>
+                        <option value="heartbeat">Coração (Saúde)</option>
+                        <option value="book">Livro (Educação)</option>
+                        <option value="home">Casa (Moradia)</option>
+                        <option value="shopping-bag">Sacola (Compras)</option>
+                        <option value="plane">Avião (Viagem)</option>
+                        <option value="mobile-alt">Celular (Telefonia)</option>
+                        <option value="lightbulb">Lâmpada (Utilidades)</option>
+                        <option value="ellipsis-h">Outros</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-categoria')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div id="modal-confirmacao" class="modal">
+        <div class="modal-content modal-sm">
+            <div class="modal-header">
+                <h3 id="confirmacao-titulo">Confirmar</h3>
+                <button class="modal-close" onclick="fecharModal('modal-confirmacao')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmacao-mensagem"></p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="fecharModal('modal-confirmacao')">Cancelar</button>
+                <button class="btn btn-danger" id="btn-confirmar">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
